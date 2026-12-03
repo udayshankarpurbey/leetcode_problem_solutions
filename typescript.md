@@ -1082,3 +1082,33 @@ function moveZeroes(nums: number[]): void {
     }
 }
 ```
+
+### 3736. Minimum Moves to Equal Array Elements III
+
+## Solution 1
+```ts
+function minMoves(nums: number[]): number {
+    let largestNumber = nums.sort((a : number,b : number) => a - b)[nums.length - 1];
+    let moves = 0;
+
+    for(let i = 0; i<nums.length -1; i++) {
+        moves += largestNumber - nums[i];
+    }
+
+    return moves;
+}
+```
+
+## Solution 2
+
+```ts
+function minMoves(nums: number[]): number {
+    let sum = 0;
+    let max = 0;
+    for(let i = 0; i<nums.length; i++) {
+        sum += nums[i];
+        max = Math.max(max , nums[i])
+    }
+    return (max * nums.length) - sum;
+};
+```
