@@ -1112,3 +1112,14 @@ function minMoves(nums: number[]): number {
     return (max * nums.length) - sum;
 };
 ```
+
+### 3884. First Matching Character From Both Ends
+
+```ts
+function firstMatchingIndex(s: string): number {
+    for(let i = 0 ; i<s.length; i++) {
+        if(s[i] === s[s.length - i - 1]) return i;
+    }
+    return -1;    
+};
+```
