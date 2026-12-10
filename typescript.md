@@ -1123,3 +1123,23 @@ function firstMatchingIndex(s: string): number {
     return -1;    
 };
 ```
+
+### 2295. Replace Elements in an Array
+
+```ts
+function arrayChange(nums: number[], operations: number[][]): number[] {
+    let numsKeys = new Map();
+    
+    for(let i = 0 ; i<nums.length; i++) {
+        numsKeys.set(nums[i] , i);
+    }
+
+    for(let i = 0 ; i<operations.length; i++) {
+        nums[numsKeys.get(operations[i][0])] = operations[i][1];
+        numsKeys.set(operations[i][1],numsKeys.get(operations[i][0]))
+        numsKeys.delete(operations[i][0])
+    }
+    
+    return nums;
+};
+```
