@@ -1143,3 +1143,53 @@ function arrayChange(nums: number[], operations: number[][]): number[] {
     return nums;
 };
 ```
+
+### 2391. Minimum Amount of Time to Collect Garbage
+
+```ts
+function garbageCollection(garbage: string[], travel: number[]): number {
+
+    const cost = travelCost(travel);
+
+    let metalTruckTime = 0;
+    let paperTruckTime = 0;
+    let garbageTruckTime = 0;
+
+    let metalTruckPosition = 0;
+    let paperTruckPosition = 0;
+    let garbageTruckPosition = 0;
+
+
+
+    for (let i = 0; i < garbage.length; i++) {
+        for (let j = 0; j < garbage[i].length; j++) {
+            if (garbage[i][j] === 'M') {
+                metalTruckTime = metalTruckTime + 1 + ((cost[i - 1] ?? 0) - (cost[metalTruckPosition - 1] ?? 0));
+                metalTruckPosition = i;
+            }
+
+            if (garbage[i][j] === 'P') {
+                paperTruckTime = paperTruckTime + 1 + ((cost[i - 1] ?? 0) - (cost[paperTruckPosition - 1] ?? 0));
+                paperTruckPosition = i;
+            }
+
+            if (garbage[i][j] === 'G') {
+                garbageTruckTime = garbageTruckTime + 1 + ((cost[i - 1] ?? 0) - (cost[garbageTruckPosition - 1] ?? 0));
+                garbageTruckPosition = i;
+            }
+        }
+    }
+
+    return paperTruckTime + garbageTruckTime + metalTruckTime
+};
+
+function travelCost(travel: number[]): number[] {
+    const travelCost: number[] = [];
+
+    for (let i = 0; i < travel.length; i++) {
+        travelCost[i] = (travelCost[i - 1] ?? 0) + (travel[i] ?? 0)
+    }
+
+    return travelCost;
+}
+```
