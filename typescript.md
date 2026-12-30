@@ -1205,3 +1205,21 @@ function trafficSignal(timer: number): string {
     return "Invalid";
 };
 ```
+
+### 2053. Kth Distinct String in an Array
+
+```ts
+function kthDistinct(arr: string[], k: number): string {
+
+    const stringWithTheirCount  : Record<string, number> = {};
+
+    for(let i = 0 ; i<arr.length  ; i++) {
+        if(stringWithTheirCount[arr[i]]) stringWithTheirCount[arr[i]] = stringWithTheirCount[arr[i]]  + 1;
+        else stringWithTheirCount[arr[i]]  = 1;
+    }
+
+    return (Object.entries(stringWithTheirCount)
+    .filter(([str, val]: [string, number]) => val === 1)[k-1]?.[0]) ?? "";
+    
+};
+```
