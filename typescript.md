@@ -1223,3 +1223,22 @@ function kthDistinct(arr: string[], k: number): string {
     
 };
 ```
+
+### 1791. Find Center of Star Graph
+
+```ts
+function findCenter(edges: number[][]): number {
+    const map = new Map();
+
+    for(let i = 0 ; i<edges.length; i++) {
+        if(map.has(edges[i][0])) map.set(edges[i][0] , (map.get(edges[i][0] )+ 1))
+        else map.set(edges[i][0] , 1)
+
+        if(map.has(edges[i][1])) map.set(edges[i][1] , (map.get(edges[i][1]) + 1))
+        else map.set(edges[i][1] , 1)
+    }
+
+
+    return [...map].find((a) => a[1] === edges.length )[0] ?? -1;    
+};
+```
