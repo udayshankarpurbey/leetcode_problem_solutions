@@ -1269,3 +1269,28 @@ var solution = function(isBadVersion: any) {
     };
 };
 ```
+
+### 1796. Second Largest Digit in a String
+
+```ts
+function secondHighest(s: string): number {
+    let firstHighest: number = -Infinity;
+    let secondHighest: number = -Infinity;
+
+    for (let i = 0; i < s.length; i++) {
+        const num = Number(s[i]);
+
+        if (!Number.isNaN(num)) {
+            if (num > firstHighest) {
+                secondHighest = firstHighest;
+                firstHighest = num;
+            } 
+            else if (num < firstHighest && num > secondHighest) {
+                secondHighest = num;
+            }
+        }
+    }
+
+    return secondHighest === -Infinity ? -1 : secondHighest;
+}
+```
